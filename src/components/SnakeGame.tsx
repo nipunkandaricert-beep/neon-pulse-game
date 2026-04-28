@@ -126,7 +126,7 @@ export default function SnakeGame({ onScoreChange }: { onScoreChange: (score: nu
   }, [isPlaying, gameOver, food, generateFood]);
 
   return (
-    <div className="relative border-0 bg-transparent rounded-xl overflow-hidden shadow-2xl w-full h-full max-w-[400px] max-h-[400px] aspect-square">
+    <div className="relative border-0 bg-transparent overflow-hidden w-full h-full">
       {/* Grid container */}
       <div 
         className="grid w-full h-full" 

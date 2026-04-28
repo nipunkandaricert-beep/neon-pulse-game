@@ -41,9 +41,9 @@ export default function App() {
         </div>
 
         {/* Snake Arena (Center) */}
-        <div className="lg:col-span-2 lg:row-span-2 bg-black border-2 border-[#222] rounded-3xl relative overflow-hidden flex items-center justify-center p-4">
+        <div className="lg:col-span-2 lg:row-span-2 bg-black border-2 border-[#222] rounded-3xl relative overflow-hidden flex items-center justify-center">
           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(#333 1px, transparent 1px)', backgroundSize: '30px 30px' }}></div>
-          <div className="relative z-10 scale-90 sm:scale-100">
+          <div className="relative z-10 w-full h-full">
             <SnakeGame onScoreChange={setScore} />
           </div>
         </div>

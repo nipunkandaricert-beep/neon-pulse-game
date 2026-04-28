@@ -41,12 +41,19 @@ export default function MusicPlayer() {
   }, [volume, isMuted]);
 
   useEffect(() => {
-    if (isPlaying && audioRef.current) {
-      audioRef.current.play().catch((e) => {
-        console.error("Audio playback error:", e);
-        setIsPlaying(false);
-      });
-    } else if (!isPlaying && audioRef.current) {
+    if (!audioRef.current) return;
+
+    if (isPlaying) {
+      const playPromise = audioRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise.catch((e) => {
+          if (e.name !== 'AbortError' && e.message !== 'The play() request was interrupted by a new load request.' && e.message !== 'The play() request was interrupted by a call to pause().') {
+            console.error("Audio playback error:", e);
+            setIsPlaying(false);
+          }
+        });
+      }
+    } else {
       audioRef.current.pause();
     }
   }, [isPlaying, currentTrackIndex]);
